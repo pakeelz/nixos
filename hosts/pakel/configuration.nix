@@ -28,7 +28,10 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
-  # services.cloudflare-warp.enable = true;
+  services.cloudflare-warp.enable = true;
+
+  # Enable gvfs for trash and remote folder
+  services.gvfs.enable = true;
 
   # Set your time zone.
   time.timeZone = "Asia/Jakarta";
@@ -104,7 +107,10 @@
   };
 
   # Install labwc
-  programs.labwc.enable = true;
+  programs.labwc.enable = false;
+
+  # Install umbriel
+  programs.umbriel.enable = true;
 
   # Install firefox.
   programs.firefox.enable = true;
