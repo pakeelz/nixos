@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   ...
 }:
@@ -25,6 +26,7 @@
       brave
       discord
       obsidian
+      inputs.shlt.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
   # Jangan ubah nilai ini setelah instalasi pertama
