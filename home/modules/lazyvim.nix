@@ -75,14 +75,11 @@
 
       colorscheme = ''
         return {
-          {
-            "nyoom-engineering/oxocarbon.nvim",
-            build = false,
-          },
-          {
+        { "ellisonleao/gruvbox.nvim", priority = 1000 , config = true, opts = ...},
+        {
             "LazyVim/LazyVim",
             opts = {
-              colorscheme = "oxocarbon",
+              colorscheme = "gruvbox",
             },
           },
         }
