@@ -22,5 +22,9 @@
       name = "CaskaydiaCove Nerd Font";
       size = 12;
     };
+    settings = {
+      background_opacity = 0.8;
+    };
+    themeFile = "Espresso";
   };
 }
