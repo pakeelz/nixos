@@ -7,9 +7,12 @@
 {
   imports = [
     inputs.noctalia.homeModules.default
+    inputs.luciole.homeModules.default
+    inputs.umbriel.homeModules.default
   ];
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     x11.enable = true; # Untuk aplikasi XWayland
     package = pkgs.bibata-cursors;
@@ -22,6 +25,16 @@
     iconTheme = {
       package = pkgs.papirus-icon-theme;
       name = "Papirus-Dark";
+    };
+  };
+
+  programs.luciole = {
+    enable = true;
+    settings = {
+      browser = {
+        view_mode = "grid";
+        show_hidden = false;
+      };
     };
   };
 
@@ -51,7 +64,6 @@
           "workspaces"
           "separator"
           "tray"
-          "separator"
         ];
         margin_edge = 0;
         margin_ends = 0;
@@ -62,10 +74,10 @@
         thickness = 40;
         font_family = "CaskaydiaCove Nerd Font";
         font_weight = 800;
-        background_opacity = 1;
+        background_opacity = 0.5;
         padding = 15;
         border_width = 0;
-        position = "top";
+        position = "bottom";
         layer = "top";
         capsule_radius = 0;
 
@@ -177,9 +189,8 @@
 
       theme = {
         mode = "dark";
-        source = "community";
-        community_palette = "Oxocarbon";
-        wallpaper_scheme = "m3-fruit-salad";
+        source = "wallpaper";
+        wallpaper_scheme = "m3-content";
 
         templates = {
           builtin_ids = [
@@ -192,7 +203,8 @@
             "alacritty"
             "foot"
             "brave"
-            "chromium-based"
+            "luciole"
+            "umbriel"
           ];
         };
       };
@@ -236,7 +248,7 @@
         notifications = { };
 
         session = {
-          color = "#f28fad";
+          color = "primary";
           scale = 1.3;
         };
 
@@ -276,8 +288,8 @@
 
         workspaces = {
           active_pill_size = 2.5;
-          focused_color = "#ffffff";
-          occupied_color = "#eeeeee";
+          focused_color = "primary";
+          occupied_color = "#EEEEEE";
           empty_color = "#7d9e92";
           capsule = false;
           show_labels = false;
@@ -334,442 +346,121 @@
     };
   };
 
-  # Tema labwc kustom: Oxocarbon Dark
-  xdg.dataFile."themes/Oxocarbon-Dark/openbox-3/themerc".text = ''
-    # Ukuran border & padding
-    border.width: 2
-    padding.width: 6
-    padding.height: 4
-    window.label.text.justify: center
-
-    # Jendela Aktif (Border biru Oxocarbon #78a9ff, background #161616)
-    window.active.border.color: #00000000
-    window.active.title.bg.color: #161616
-    window.active.label.text.color: #f2f4f8
-    window.active.button.unpressed.image.color: #dde1e6
-    window.active.button.hover.image.color: #78a9ff
-    window.active.button.close.hover.image.color: #ee5396
-
-    # Jendela Tidak Aktif (Border abu-abu gelap #393939)
-    window.inactive.border.color: #00000000
-    window.inactive.title.bg.color: #161616
-    window.inactive.label.text.color: #525252
-    window.inactive.button.unpressed.image.color: #525252
-
-    # Menu Klik Kanan
-    menu.border.width: 2
-    menu.border.color: #393939
-    menu.items.bg.color: #161616
-    menu.items.text.color: #f2f4f8
-    menu.items.active.bg.color: #262626
-    menu.items.active.text.color: #78a9ff
-    menu.separator.width: 1
-    menu.separator.padding.width: 6
-    menu.separator.padding.height: 4
-    menu.separator.color: #262626
-
-    # OSD (Alt+Tab Window Switcher & Workspace Switcher)
-    osd.bg.color: #161616
-    osd.border.width: 2
-    osd.border.color: #00000000
-    osd.label.text.color: #f2f4f8
-    osd.workspace-switcher.boxes.width: 20
-    osd.workspace-switcher.boxes.height: 20
-
-    # Overlay saat Tiling (SnapToEdge / SnapToRegion)
-    snapping.overlay.region.bg.enabled: yes
-    snapping.overlay.region.bg.color: #78a9ff33
-    snapping.overlay.region.border.enabled: yes
-    snapping.overlay.region.border.width: 2
-    snapping.overlay.region.border.color: #00000000
-    snapping.overlay.edge.bg.enabled: yes
-    snapping.overlay.edge.bg.color: #be95ff33
-    snapping.overlay.edge.border.enabled: yes
-    snapping.overlay.edge.border.width: 2
-    snapping.overlay.edge.border.color: #00000000
-  '';
-
-  wayland.windowManager.labwc = {
+  programs.umbriel = {
     enable = true;
-
-    # Sinkronisasi environment Wayland agar layanan systemd Noctalia otomatis jalan
-    autostart = [
-      "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots"
-    ];
-
-    environment = [
-      "XCURSOR_THEME=Bibata-Modern-Ice"
-      "XCURSOR_SIZE=24"
-    ];
-
-    # Pengaturan dasar & keybinding (menghasilkan ~/.config/labwc/rc.xml)
-    rc = {
-      placement = {
-        policy = "center";
+    settings = {
+      general = {
+        # Karena programs.noctalia.systemd.enable = true sudah aktif,
+        # cukup sinkronkan environment agar systemd user service Noctalia langsung jalan.
+        autostart = [
+          "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=umbriel"
+        ];
       };
 
-      theme = {
-        name = "Oxocarbon-Dark";
-        cornerRadius = 8;
-        keepBorder = "yes";
-        font = {
-          "@name" = "CaskaydiaCove Nerd Font";
-          "@size" = "12";
+      workspace = [
+        { name = "1"; }
+        { name = "2"; }
+        { name = "3"; }
+        { name = "4"; }
+        { name = "5"; }
+      ];
+
+      layout = {
+        struts = {
+          left = 20;
+          right = 20;
+          top = 50;
+          bottom = 50;
+        };
+        mode = "master";
+      };
+
+      appearance = {
+        prefer_no_csd = true;
+        border_width = 2;
+        corner_radius = 0;
+        blur = {
+          enabled = true;
+          optimized = true;
+          passes = 2;
+          radius = 3;
+          noise = 0.02;
+          brightness = 0.9;
+          contrast = 0.9;
+          saturation = 1.1;
         };
       };
 
-      windowRules.windowRule = [
+      colors = {
+        border = {
+          focused = "#42301DFF";
+          unfocused = "#EED1DBFF";
+        };
+      };
+
+      keybinds = {
+        # Aplikasi & Noctalia
+        "Mod+Return" = "spawn kitty";
+        "Mod+Space" = "spawn noctalia msg panel-open launcher";
+        "Mod+Shift+W" = "spawn noctalia msg panel-open wallpaper";
+        "Mod+P" = "spawn hyprpicker -a -n";
+        "Print" = "spawn noctalia msg screenshot-region";
+        "Mod+Print" = "spawn noctalia msg screenshot-fullscreen";
+        "Mod+Escape" = "spawn noctalia msg panel-toggle session";
+
+        # Kontrol Audio (PipeWire / wpctl)
+        "XF86AudioRaiseVolume" = "spawn wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+";
+        "XF86AudioLowerVolume" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
+        "XF86AudioMute" = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+        "XF86AudioMicMute" = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
+
+        # Manajemen Jendela Dasar
+        "Mod+Left" = "window-focus-left";
+        "Mod+Right" = "window-focus-right";
+        "Mod+Q" = "window-close";
+        "Mod+Control+Left" = "window-swap-previous";
+
+        # Pindah Workspace (1-4)
+        "Mod+1" = "workspace-switch 1";
+        "Mod+2" = "workspace-switch 2";
+        "Mod+3" = "workspace-switch 3";
+        "Mod+4" = "workspace-switch 4";
+        "Mod+5" = "workspace-switch 5";
+
+        # Pindahkan Jendela ke Workspace (1-4)
+        "Mod+Shift+1" = "window-move-to-workspace 1";
+        "Mod+Shift+2" = "window-move-to-workspace 2";
+        "Mod+Shift+3" = "window-move-to-workspace 3";
+        "Mod+Shift+4" = "window-move-to-workspace 4";
+        "Mod+Shift+5" = "window-move-to-workspace 5";
+
+        # Utils
+        "Mod+Backspace" = "spawn umbriel msg cheatsheet-toggle";
+      };
+
+      window_rule = [
         {
-          "@identifier" = "*";
+          blur = true;
+          blur_optimized = true;
+        }
+        {
+          match.app_id = "^dev.noctalia.Noctalia$";
+          default_floating = true;
+          default_floating_size_px = {
+            width = 800;
+            height = 600;
+          };
         }
       ];
 
-      desktops = {
-        number = 4;
-      };
-
-      regions.region = [
+      layer_rule = [
         {
-          "@name" = "top-left";
-          "@x" = "0%";
-          "@y" = "0%";
-          "@width" = "50%";
-          "@height" = "50%";
-        }
-        {
-          "@name" = "top-right";
-          "@x" = "50%";
-          "@y" = "0%";
-          "@width" = "50%";
-          "@height" = "50%";
-        }
-        {
-          "@name" = "bottom-left";
-          "@x" = "0%";
-          "@y" = "50%";
-          "@width" = "50%";
-          "@height" = "50%";
-        }
-        {
-          "@name" = "bottom-right";
-          "@x" = "50%";
-          "@y" = "50%";
-          "@width" = "50%";
-          "@height" = "50%";
+          match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$";
+          blur = true;
+          blur_ignore_alpha = 0.6;
+          blur_optimized = false;
         }
       ];
-
-      keyboard = {
-        default = true; # Tetap sertakan keybinding standar labwc (Alt+Tab, dll.)
-        keybind = [
-          # Super + Enter -> Buka Kitty
-          {
-            "@key" = "W-Return";
-            action = {
-              "@name" = "Execute";
-              "@command" = "kitty";
-            };
-          }
-
-          # Super + Space -> Buka Launcher
-          {
-            "@key" = "W-Space";
-            action = {
-              "@name" = "Execute";
-              "@command" = "noctalia msg panel-open launcher";
-            };
-          }
-
-          # Super + Space + W -> Seleksi Wallpaper
-          {
-            "@key" = "W-S-w";
-            action = {
-              "@name" = "Execute";
-              "@command" = "noctalia msg panel-open wallpaper";
-            };
-          }
-
-          # Kontrol Volume (PipeWire / wpctl)
-          {
-            "@key" = "XF86AudioRaiseVolume";
-            action = {
-              "@name" = "Execute";
-              "@command" = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+";
-            };
-          }
-          {
-            "@key" = "XF86AudioLowerVolume";
-            action = {
-              "@name" = "Execute";
-              "@command" = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
-            };
-          }
-          {
-            "@key" = "XF86AudioMute";
-            action = {
-              "@name" = "Execute";
-              "@command" = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
-            };
-          }
-          {
-            "@key" = "XF86AudioMicMute";
-            action = {
-              "@name" = "Execute";
-              "@command" = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
-            };
-          }
-
-          # Super + P -> Hyprpicker
-          {
-            "@key" = "W-p";
-            action = {
-              "@name" = "Execute";
-              "@command" = "hyprpicker -a -n";
-            };
-          }
-
-          {
-            "@key" = "Print";
-            action = {
-              "@name" = "Execute";
-              "@command" = "noctalia msg screenshot-region";
-            };
-          }
-
-          {
-            "@key" = "W-Print";
-            action = {
-              "@name" = "Execute";
-              "@command" = "noctalia msg screenshot-fullscreen";
-            };
-          }
-
-          {
-            "@key" = "W-Escape";
-            action = {
-              "@name" = "Execute";
-              "@command" = "noctalia msg panel-toggle session";
-            };
-          }
-
-          # Super + Q -> Tutup jendela aktif
-          {
-            "@key" = "W-q";
-            action."@name" = "Close";
-          }
-          # Super + F -> Toggle Maximize
-          {
-            "@key" = "W-f";
-            action."@name" = "ToggleMaximize";
-          }
-          # Super + Shift + E -> Keluar dari labwc
-          {
-            "@key" = "W-S-e";
-            action."@name" = "Exit";
-          }
-          # Super + Shift + F -> Toogle fullscreen
-          {
-            "@key" = "W-S-f";
-            action."@name" = "ToggleFullscreen";
-          }
-
-          # Tiling Kiri / Kanan / Atas / Bawah (tekan lagi untuk kembali normal)
-          {
-            "@key" = "W-h";
-            action = {
-              "@name" = "ToggleSnapToEdge";
-              "@direction" = "left";
-            };
-          }
-          {
-            "@key" = "W-l";
-            action = {
-              "@name" = "ToggleSnapToEdge";
-              "@direction" = "right";
-            };
-          }
-          {
-            "@key" = "W-k";
-            action = {
-              "@name" = "ToggleSnapToEdge";
-              "@direction" = "up";
-            };
-          }
-          {
-            "@key" = "W-j";
-            action = {
-              "@name" = "ToggleSnapToEdge";
-              "@direction" = "down";
-            };
-          }
-
-          # Snap ke 4 kuadran (tekan lagi untuk kembali normal)
-          {
-            "@key" = "W-C-u";
-            action = {
-              "@name" = "ToggleSnapToRegion";
-              "@region" = "top-left";
-            };
-          }
-          {
-            "@key" = "W-C-i";
-            action = {
-              "@name" = "ToggleSnapToRegion";
-              "@region" = "top-right";
-            };
-          }
-          {
-            "@key" = "W-C-n";
-            action = {
-              "@name" = "ToggleSnapToRegion";
-              "@region" = "bottom-left";
-            };
-          }
-          {
-            "@key" = "W-C-m";
-            action = {
-              "@name" = "ToggleSnapToRegion";
-              "@region" = "bottom-right";
-            };
-          }
-
-          # Kembalikan jendela ke ukuran & posisi normal (Super + u)
-          {
-            "@key" = "W-u";
-            action."@name" = "UnSnap";
-          }
-
-          # Perbesar jendela sampai menyentuh tepi/jendela lain (Super + Shift + h/j/k/l)
-          {
-            "@key" = "W-S-h";
-            action = {
-              "@name" = "GrowToEdge";
-              "@direction" = "left";
-            };
-          }
-          {
-            "@key" = "W-S-l";
-            action = {
-              "@name" = "GrowToEdge";
-              "@direction" = "right";
-            };
-          }
-          {
-            "@key" = "W-S-k";
-            action = {
-              "@name" = "GrowToEdge";
-              "@direction" = "up";
-            };
-          }
-          {
-            "@key" = "W-S-j";
-            action = {
-              "@name" = "GrowToEdge";
-              "@direction" = "down";
-            };
-          }
-
-          # Pindah Workspace (Super + 1..4)
-          {
-            "@key" = "W-1";
-            action = {
-              "@name" = "GoToDesktop";
-              "@to" = "1";
-            };
-          }
-          {
-            "@key" = "W-2";
-            action = {
-              "@name" = "GoToDesktop";
-              "@to" = "2";
-            };
-          }
-          {
-            "@key" = "W-3";
-            action = {
-              "@name" = "GoToDesktop";
-              "@to" = "3";
-            };
-          }
-          {
-            "@key" = "W-4";
-            action = {
-              "@name" = "GoToDesktop";
-              "@to" = "4";
-            };
-          }
-
-          # Pindahkan jendela ke Workspace (Super + Shift + 1..4)
-          {
-            "@key" = "W-S-1";
-            action = {
-              "@name" = "SendToDesktop";
-              "@to" = "1";
-              "@follow" = "yes";
-            };
-          }
-          {
-            "@key" = "W-S-2";
-            action = {
-              "@name" = "SendToDesktop";
-              "@to" = "2";
-              "@follow" = "yes";
-            };
-          }
-          {
-            "@key" = "W-S-3";
-            action = {
-              "@name" = "SendToDesktop";
-              "@to" = "3";
-              "@follow" = "yes";
-            };
-          }
-          {
-            "@key" = "W-S-4";
-            action = {
-              "@name" = "SendToDesktop";
-              "@to" = "4";
-              "@follow" = "yes";
-            };
-          }
-
-          # Resize jendela per 40px (Super + Alt + h/j/k/l)
-          {
-            "@key" = "W-A-l";
-            action = {
-              "@name" = "ResizeRelative";
-              "@right" = "40";
-            };
-          }
-          {
-            "@key" = "W-A-h";
-            action = {
-              "@name" = "ResizeRelative";
-              "@right" = "-40";
-            };
-          }
-          {
-            "@key" = "W-A-j";
-            action = {
-              "@name" = "ResizeRelative";
-              "@bottom" = "40";
-            };
-          }
-          {
-            "@key" = "W-A-k";
-            action = {
-              "@name" = "ResizeRelative";
-              "@bottom" = "-40";
-            };
-          }
-
-          # Opsional: Mode resize interaktif (Super + R, lalu gunakan tombol panah & Enter)
-          {
-            "@key" = "W-r";
-            action."@name" = "Resize";
-          }
-        ];
-      };
     };
   };
 
