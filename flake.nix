@@ -19,6 +19,19 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+    };
+
+    umbriel = {
+      url = "github:noctalia-dev/umbriel";
+    };
+
+    shlt = {
+      url = "github:pakeelz/shlt";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
